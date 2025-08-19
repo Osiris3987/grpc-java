@@ -1,0 +1,11 @@
+version: '3.3'                                              #версия формата конфигурации docker-compose
+services:
+  replib1-db:
+    container_name: grpc-server-db                                 #имя контейнера
+    image: 'postgres:15.1-alpine'                            #docker-образ из которого будет создаваться контейнер с базой
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: sql
+      POSTGRES_DB: grpc

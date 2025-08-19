@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+package service;
+
+option java_multiple_files = true;
+option java_package = "com.example.grpccommon";
+option java_outer_classname = "GeneratorProto";
+option objc_class_prefix = "RTG";
+
+service RpcMessageService {
+  rpc getMessageById(GetMessageByIdRequest) returns (CommonMessageResponse) {};
+  rpc getMessagesAfterDate(GetMessagesAfterDateRequest) returns (stream CommonMessageResponse) {};
+}
+
+message GetMessageByIdRequest {
+  google.protobuf.UInt32Value id = 1;
+}
+
+message CommonMessageResponse {
+  google.protobuf.UInt32Value id = 1;
+  google.protobuf.StringValue text = 2;
+  google.protobuf.Timestamp createdAt = 3;
+}
+
+message GetMessagesAfterDateRequest {
+  google.protobuf.Timestamp date = 1;
+}

@@ -1,0 +1,35 @@
+server:
+  port: 8082
+
+grpc:
+  server:
+    port: 7777
+
+spring:
+  application:
+    name: grpc-start
+  boot:
+    admin:
+      client:
+        url: http://localhost:8080
+  jpa:
+    hibernate:
+      ddl-auto: create
+  datasource:
+    username: postgres
+    password: sql
+    url: jdbc:postgresql://localhost:5435/grpc
+    driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    root: INFO
+    com.deft: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+    health:
+      show-details: always
